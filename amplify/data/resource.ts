@@ -7,10 +7,9 @@ const schema = a.schema({
       email: a.string().required(),
       profileOwner: a.string().required(),
     })
-    .authorization((allow) => [
-      allow.ownerDefinedIn('profileOwner'),
-      allow.resource(postConfirmation),
-    ]),
+   .authorization((allow) => [
+  allow.ownerDefinedIn('profileOwner'),
+]),
 });
 
 export type Schema = ClientSchema<typeof schema>;
